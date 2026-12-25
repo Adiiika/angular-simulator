@@ -8,6 +8,10 @@ import { PostCreateComponent } from '../app/features/posts/post-create/post-crea
 import { UsersPageComponent } from '../app/users-page/users-page.component';
 import { HomePageComponent } from './home-page/home-page.component';
 import { PostsComponent } from '../app/features/posts/posts/posts.component';
+import { ProductsComponent } from './features/products/products/products.component';
+import { ProductDetailComponent } from './features/products/product-detail/product-detail.component';
+import { productResolver } from './features/products/product.resolver';
+import { CartComponent } from './features/products/cart/cart.component';
 
 export const routes: Routes = [
   {
@@ -51,6 +55,21 @@ export const routes: Routes = [
         component: UsersPageComponent,
         canActivate: [adminGuard],
       },
+      {
+        path: 'products',
+        component: ProductsComponent,
+      },
+      {
+        path: 'products/:id',
+        component: ProductDetailComponent,
+        resolve: {
+          productData: productResolver
+        }
+      },
+      {
+        path: 'cart',
+        component: CartComponent
+      }
     ],
   },
   {

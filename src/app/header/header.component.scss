@@ -9,7 +9,6 @@
   background-color: #18121e80;
 }
 
-
 .header-left {
   display: flex;
   flex-direction: row;
@@ -22,10 +21,8 @@
   align-items: center;      
   text-align: center;
   gap: 0px;                
-  
-  /* Фикс пространства: жестко фиксируем ширину и запрещаем сжатие */
   width: 270px; 
-  flex-shrink: 0; /* Соседи по nav больше не будут на него давить */
+  flex-shrink: 0;
   box-sizing: border-box;
 }
 
@@ -33,19 +30,16 @@
  display: flex;
   flex-wrap: wrap;          
   justify-content: center;  
-  gap: 8px; /* Немного уменьшили отступ, чтобы выиграть место для текста */
+  gap: 8px;
   width: 100%;
 }
 
 #channge-lang-btn {
-   /* Рассчитываем ширину: (210px контейнер - 8px отступ) / 2 = 101px */
   flex: 0 0 101px; 
-  width: 101px; /* Кнопки стали шире, "Английский" теперь полностью влезет */
-  
+  width: 101px;
   padding: 4px 0px; 
   font-size: 15px; 
   white-space: nowrap; 
-  
   text-align: center;
   border-radius: 6px;
   border: none;
@@ -95,7 +89,7 @@
 
 :host::ng-deep {
   #toogle-theme-btn {
-    margin-top: 15px;
+  margin-top: 15px;
   }
 
   .p-ripple {
@@ -131,14 +125,13 @@
   display: flex;
   flex-direction: row;
   justify-content: start;
-  // padding: 0px 6px 0 130px;
 }
 
 .count-container {
   display: flex;
   flex-direction: row;
   justify-content: end;
-  // margin: 0 0 0 240px;
+  margin: 0 94px 0 0px;
 }
 
 .count-div {
@@ -179,7 +172,10 @@
 
 .session-info-container {
   margin: 10px 60px 0 0;
-  
+}
+
+.last-visit-title {
+  font-size: 10px;
 }
 
 .p-toggleswitch {
@@ -191,5 +187,5 @@
 }
 
 .last-visit-time {
- font-size: 19px;
+ font-size: 10px;
 }
