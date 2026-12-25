@@ -1,0 +1,146 @@
+<div
+  style="display: flex; justify-content: space-between; margin-left: 240px; width: 700px; gap: 10px"
+>
+  <p-select
+    placeholder="Сортировать по..."
+    optionLabel="label"
+    optionValue="value"
+    [options]="productService.sortField"
+    [ngModel]="selectedSortBy()"
+    (ngModelChange)="selectedSortBy.set($event); onSortChange()"
+    [showClear]="true"
+  />
+
+  <p-select
+    optionLabel="label"
+    optionValue="value"
+    placeholder="По возрастанию"
+    [options]="productService.orderOptions"
+    [ngModel]="sortOrder()"
+    (ngModelChange)="sortOrder.set($event); onSortChange()"
+  />
+
+  <p-select
+    placeholder="Все категории"
+    optionLabel="name"
+    optionValue="slug"
+    [options]="category()"
+    [showClear]="true"
+    [ngModel]="selectedCategory()"
+    (ngModelChange)="selectedCategory.set($event); onCategoryChange()"
+    (onChange)="onCategoryChange()"
+  />
+
+  <p-button class="button-clear-filter" label="Очистить фильтр" (onClick)="clearFilter()" />
+  <input
+    style="
+      background-color: rgb(163, 160, 160);
+      height: 40px;
+      margin-top: 50px;
+      border-radius: 5px;
+      text-align: center;
+    "
+    type="text"
+    placeholder="Поиск..."
+    [formControl]="searchControl"
+  />
+
+  <p-button class="button-cart" label="Корзина" (onClick)="viewCart()" />
+</div>
+
+@if (loadService.isLoading$ | async) {
+  <p-table
+    #product
+    dataKey="id"
+    [style.width.px]="1300"
+    [style.margin-left.px]="75"
+    [totalRecords]="productService.total()"
+    [first]="productService.currentPage()"
+  >
+    <ng-template #header>
+      <tr>
+        <td><p-skeleton width="138px" height="118px" borderRadius="10px" /></td>
+        <td>
+          <p-skeleton width="70%" height="1.2rem" />
+        </td>
+        <td><p-skeleton width="50px" height="1.2rem" /></td>
+        <td><p-skeleton width="100px" height="1.2rem" /></td>
+        <td><p-skeleton width="60px" height="1.2rem" /></td>
+      </tr>
+    </ng-template>
+  </p-table>
+} @else {
+  <p-contextmenu [model]="menuProduct" dis #contextMenu />
+
+  <p-table
+    [value]="productService.products()"
+    dataKey="id"
+    [lazy]="true"
+    [paginator]="true"
+    [first]="productService.skip()"
+    [rows]="productService.pageSize()"
+    [totalRecords]="productService.total()"
+    [rowsPerPageOptions]="[10, 20, 30]"
+    [showCurrentPageReport]="true"
+    (onPage)="onPageChange($event)"
+    [style.width.px]="1300"
+    [style.margin-left.px]="75"
+    [contextMenu]="contextMenu"
+    [(contextMenuSelection)]="selectedProduct"
+    (onContextMenuSelect)="onContexMenuSelect($event)"
+    [currentPageReportTemplate]="`Продуктов всего: ${productService.total()}`"
+  >
+    <ng-template #header>
+      <tr>
+        <th>Images</th>
+        <th>Titles</th>
+        <th>Categories</th>
+        <th>Prices</th>
+
+        <th>Ratings</th>
+        <th>Stocks</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-product>
+      <tr
+        (dblclick)="viewProduct(product.id)"
+        [pSelectableRow]="product"
+        [pContextMenuRow]="product"
+      >
+        <td>
+          <img
+            [src]="product.images[0]"
+            alt=""
+            style="background-color: #c1bfbf"
+            [style.height.px]="118"
+            [style.border-radius.px]="10"
+            [style.width.px]="138"
+          />
+        </td>
+        <td>
+          <span class="ml-1 align-middle" [style.font-size.px]="17" [style.font-weight]="750">{{
+            product.title
+          }}</span>
+        </td>
+        <td>
+          <span class="ml-1 align-middle" [style.font-size.px]="17" [style.font-weight]="750">{{
+            product.category
+          }}</span>
+        </td>
+        <td>
+          <span>{{ product.price }} $</span>
+        </td>
+        <td>
+          <p-rating [(ngModel)]="product.rating" [readonly]="true" />
+        </td>
+        <td>
+          <p-tag
+            [value]="getSeverityLabel(product.availabilityStatus)"
+            [severity]="getSeverity(product.availabilityStatus)"
+          >
+          </p-tag>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+}
