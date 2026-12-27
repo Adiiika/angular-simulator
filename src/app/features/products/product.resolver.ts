@@ -4,14 +4,13 @@ import { of } from 'rxjs';
 import { ProductService } from './product.service';
 import { IProduct } from './interfaces/IProduct';
 
-export const productResolver: ResolveFn<IProduct | { products: IProduct[] }>  = (route: ActivatedRouteSnapshot) => {
+export const productResolver: ResolveFn<IProduct> = (route: ActivatedRouteSnapshot) => {
 
   const productService: ProductService = inject(ProductService);
-  const productId: string | null = route.paramMap.get('id');
+  const productId: IProduct['title'] | null = route.paramMap.get('id');
 
-  const localProduct: IProduct | undefined = productService.products().find((p): boolean => p.id === Number(productId) 
-  );
-
+  const localProduct: IProduct | undefined = productService.products().find((p): boolean => p.id === Number(productId));
+  
   if (localProduct) {
     return of(localProduct);
   }

@@ -40,7 +40,13 @@ export class CartService {
   addCart(userId: number, product: IProduct, quantity: number): Observable<ICartItem> {
     return this.cartApiService.addCart(userId, product.id, quantity).pipe(
       tap(() => {
-        this.cart.update((currentCart: ICartItem[]) => {
+       this.updateLocalCart(product, quantity);
+      }),
+    );
+  }
+
+  updateLocalCart(product: IProduct, quantity: number): void {
+     this.cart.update((currentCart: ICartItem[]) => {
           const exist: ICartItem | undefined = currentCart.find(
             (item): boolean => item.product.id === product.id,
           );
@@ -54,8 +60,6 @@ export class CartService {
           }
           return [{ product, quantity }, ...currentCart];
         });
-      }),
-    );
   }
 
   setQuantity(productId: number, quantity: number): void {

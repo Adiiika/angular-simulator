@@ -28,6 +28,8 @@ import { IProductResponse } from '../interfaces/IProductResponse';
 import { IProduct } from '../interfaces/IProduct';
 import { ICategory } from '../interfaces/ICategory';
 import { ICartItem } from '../interfaces/ICartItem';
+import { ISortOptions } from '../interfaces/ISortOptions';
+import { IOrderOptions } from '../interfaces/IOrderOptions';
 
 @Component({
   selector: 'app-products',
@@ -59,6 +61,18 @@ export class ProductsComponent implements OnInit {
   subscription?: Subscription;
   menuProduct!: MenuItem[];
 
+  sortField: ISortOptions[] = [
+      { label: 'Title', value: 'title' },
+      { label: 'Price', value: 'price' },
+      { label: 'Rating', value: 'rating' },
+      { label: 'Stock', value: 'stock' },
+    ];
+  
+    orderOptions: IOrderOptions[] = [
+      { label: 'По возрастанию', value: 'asc' },
+      { label: 'По убыванию', value: 'desc' },
+    ];
+
   onContexMenuSelect(event: { data: IProduct } ): void {
     const product: IProduct = event.data;
     const hasNoStock: boolean = !product?.stock || product.stock <= 0;
@@ -73,6 +87,8 @@ export class ProductsComponent implements OnInit {
     } else if (isMaxInCart) {
       label = 'Максимум в корзине';
     }
+
+    
 
     this.menuProduct = [
       {
@@ -142,15 +158,15 @@ export class ProductsComponent implements OnInit {
     this.loadService.showLoader();
     this.subscription?.unsubscribe();
     
-    this.subscription = this.productService
-    .getProducts(
-      this.productService.skip(),
-      this.productService.pageSize(),
-      this.selectedSortBy(),
-      this.sortOrder(),
-      this.productService.searchQuery(),
-      this.selectedCategory()
-    )
+    this.subscription = this.productApiService
+    .getProducts({
+      skip: this.productService.skip(),
+      limit: this.productService.pageSize(),
+      sortBy: this.selectedSortBy(),
+      order: this.sortOrder(),
+      searchTerm: this.productService.searchQuery(),
+      category: this.selectedCategory()
+     })
     .pipe(finalize(() => this.loadService.hideLoader()))
     .subscribe({
       next: (res: IProductResponse) => {
@@ -188,38 +204,38 @@ export class ProductsComponent implements OnInit {
             }
           }
           
-          getSeverityLabel(availabilityStatus: string): string {
-            if (!availabilityStatus) return 'Unknown';
-            
-            switch (availabilityStatus.toLowerCase().trim()) {
-              case 'in stock':
-                return 'In Stock';
-                case 'low stock':
-                  return 'Low Stock';
-                  case 'out of stock':
-                    return 'Out of Stock'; 
-                    default:
-                      return availabilityStatus; 
-                    }
-                  }
-                  
-                  viewProduct(id: number): void {
-                    this.router.navigate([`/products/${ id }`]);
-                  }
+  getSeverityLabel(availabilityStatus: string): string {
+    if (!availabilityStatus) return 'Unknown';
 
-                  viewCart(): void {
-                    this.router.navigate([`/cart`]);
-                  }
+    switch (availabilityStatus.toLowerCase().trim()) {
+    case 'in stock':
+      return 'In Stock';
+      case 'low stock':
+        return 'Low Stock';
+        case 'out of stock':
+          return 'Out of Stock'; 
+          default:
+            return availabilityStatus; 
+          }
+  }
                   
-                  counterArray(n: number): string[] {
-                    return Array(n);
-                  }
+  viewProduct(id: number): void {
+    this.router.navigate([`/products/${ id }`]);
+  }
+
+  viewCart(): void {
+    this.router.navigate([`/cart`]);
+  }
+
+  counterArray(n: number): string[] {
+    return Array(n);
+  }
+                    
+  onPageChange(event: TableLazyLoadEvent): void {
+    const rows: number = event.rows ?? this.productService.pageSize();
+    this.productService.pageSize.set(rows);
+    this.productService.currentPage.set(Math.floor((event.first ?? 0) / rows));
+    this.loadProducts();
+  }
                   
-                  onPageChange(event: TableLazyLoadEvent): void {
-                   const rows: number = event.rows ?? this.productService.pageSize();
-                   this.productService.pageSize.set(rows);
-                   this.productService.currentPage.set(Math.floor((event.first ?? 0) / rows));
-                   this.loadProducts();
-                  }
-                  
-                }
+}

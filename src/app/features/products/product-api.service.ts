@@ -1,29 +1,73 @@
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { IProductResponse } from './interfaces/IProductResponse';
 import { ICategory } from './interfaces/ICategory';
 import { IProduct } from './interfaces/IProduct';
+import { IProductQuery } from './interfaces/IProductQuery';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ProductApiService {
 
-  http: HttpClient = inject(HttpClient);
+  private http: HttpClient = inject(HttpClient);
+  private apiUrl: string = 'https://dummyjson.com/products';
 
-  apiUrl: string = 'https://dummyjson.com/products';
+  getProducts(query: IProductQuery): Observable<IProductResponse> {
+    const { skip, limit, sortBy, order, searchTerm, category }: IProductQuery = query;
 
-   getProduct(limit: number, skip: number): Observable<IProductResponse> {
-    return this.http.get<IProductResponse>(`https://dummyjson.com/products?limit=${ limit }&skip=${ skip }&select=title,price,category,rating,availabilityStatus,images`);
+    let params: HttpParams = new HttpParams().set('limit', limit).set('skip', skip);
+
+    if (sortBy) {
+      params = params.set('sortBy', sortBy).set('order', order);
+    }
+
+    if (category && searchTerm) {
+      let searchParams: HttpParams = new HttpParams().set('q', searchTerm).set('limit', 0);
+
+      if (sortBy) {
+        searchParams = searchParams.set('sortBy', sortBy).set('order', order);
+      }
+
+      return this.http
+        .get<IProductResponse>(`${ this.apiUrl }/search`, { params: searchParams })
+        .pipe(
+          map((res: IProductResponse) => {
+            const inCategory: IProduct[] = res.products.filter((p): boolean => p.category === category);
+
+            return {
+              ...res,
+              products: inCategory.slice(skip, skip + limit),
+              total: inCategory.length,
+              skip: skip,
+              limit: limit,
+            };
+          }),
+        );
+    }
+
+    if (category) {
+      return this.http.get<IProductResponse>(
+        `${ this.apiUrl }/category/${ encodeURIComponent(category) }`,
+        { params },
+      );
+    }
+
+    if (searchTerm) {
+      params = params.set('q', searchTerm);
+      return this.http.get<IProductResponse>(`${ this.apiUrl }/search`, { params });
+    }
+
+    return this.http.get<IProductResponse>(this.apiUrl, { params });
   }
 
-  getProductById(id: number): Observable<{ products: IProduct[] }> {
-    return this.http.get<{ products: IProduct[] }>(`https://dummyjson.com/products/${ id }`);
+  getProductById(id: number): Observable<IProduct> {
+    return this.http.get<IProduct>(`https://dummyjson.com/products/${ id }`);
   }
 
-  getProductsbySort(sort: string, order: string): Observable<object> {
-    return this.http.get<object>(`https://dummyjson.com/products?sortBy=${ sort }&order=${ order }`);
+  getProductsbySort(sort: string, order: string): Observable<IProduct> {
+    return this.http.get<IProduct>(`https://dummyjson.com/products?sortBy=${ sort }&order=${ order }`);
   }                                                                                                                                        
 
   getCategories(): Observable<ICategory[]> {
