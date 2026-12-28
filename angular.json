@@ -136,7 +136,12 @@
                 "input": "projects/homework-28/public"
               }
             ],
-            "styles": ["projects/homework-28/src/styles.scss"]
+            "styles": [
+               "src/assets/styles.scss",
+  "src/assets/tailwind.css",
+  "node_modules/primeicons/primeicons.css"
+
+            ]
           },
           "configurations": {
             "production": {

@@ -1,5 +1,54 @@
 @use './fonts';
 @use './normalize.scss';
+@use "pkg:primeicons/primeicons.css";
+
+/* 1. Нативное подключение Tailwind v4 и официального плагина */
+@import "tailwindcss";
+@plugin "tailwindcss-primeui";
+
+/* 2. ПРАВИЛЬНАЯ НАСТРОЙКА: Связываем элементы с дизайн-токенами PrimeNG,
+   чтобы Tailwind v4 не мог стереть их оформление в модальных окнах */
+::ng-deep {
+  /* Восстанавливаем текстовые поля ввода (pInputText и обычные input) */
+  input, .p-inputtext {
+    border-width: 1px !important;
+    border-style: solid !important;
+    border-color: var(--p-inputtext-border-color, #cbd5e1) !important;
+    background-color: var(--p-inputtext-background, #ffffff) !important;
+    color: var(--p-inputtext-color, #334155) !important;
+    padding: 0.5rem 0.75rem !important;
+    border-radius: var(--p-content-border-radius, 6px) !important;
+    outline: none !important;
+    transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s !important;
+
+    &:focus {
+      border-color: var(--p-inputtext-focus-border-color) !important;
+      box-shadow: 0 0 0 0.2rem var(--p-inputtext-focus-shadow) !important;
+    }
+  }
+
+  /* Восстанавливаем кнопки (pButton и обычные кнопки в формах) */
+  button, .p-button, button[pButton] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: var(--p-content-border-radius, 6px) !important;
+    font-weight: 500 !important;
+    transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s !important;
+    
+    /* Берем цвета из текущей активной темы PrimeNG */
+    background: var(--p-button-primary-background, #1a3e3e) !important;
+    border: 1px solid var(--p-button-primary-border-color, #1a3e3e) !important;
+    color: var(--p-button-primary-color, #ffffff) !important;
+
+    &:hover {
+      background: var(--p-button-primary-hover-background) !important;
+      border-color: var(--p-button-primary-hover-border-color) !important;
+    }
+  }
+}
 
 * {
   font-family: 'Nunito Sans', sans-serif;

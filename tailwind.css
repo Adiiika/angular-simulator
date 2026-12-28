@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "tailwindcss-primeui";
+
+/* Объявляем порядок слоев: сначала база Tailwind, затем PrimeNG, в конце утилиты */
+@layer tailwind-base, primeng, tailwind-utilities;
+
+@layer tailwind-base {
+  @import "tailwindcss/base";
+}
+
+@layer tailwind-utilities {
+  @import "tailwindcss/utilities";
+  @import "tailwindcss/components";
+}
+
+/* Сам плагин интеграции регистрируем в контексте утилит */
+@import "tailwindcss-primeui" layer(tailwind-utilities);

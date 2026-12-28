@@ -6,7 +6,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 })
 export class LoaderService {
 
-  private loaderSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(true);
+  private loaderSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
   isLoading$: Observable<boolean> = this.loaderSubject.asObservable();
 
   showLoader(): void {
