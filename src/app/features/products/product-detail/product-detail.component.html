@@ -1,0 +1,47 @@
+<div class="product-details">
+  <h3>Title: {{ product.title }}</h3>
+  <h3>Description: {{ product.description }}</h3>
+  <h3>Category: {{ product.category }}</h3>
+  <h3>Price: {{ product.price }}</h3>
+  <h3>Discount: {{ product.discountPercentage }}</h3>
+  <h3>Rating: {{ product.rating }}</h3>
+  <h3>Stock: {{ product.stock }}</h3>
+  <h3>Tags: {{ product.tags }}</h3>
+  <h3>Brand: {{ product.brand }}</h3>
+  <h3>Sku: {{ product.sku }}</h3>
+  <h3>Weight: {{ product.weight }}</h3>
+  <h3>Dimension:</h3>
+  <h3>[</h3>
+  <h3>Width: {{ product.dimensions.width }}</h3>
+  <h3>Height: {{ product.dimensions.height }}</h3>
+  <h3>Depth: {{ product.dimensions.depth }}</h3>
+  <h3>]</h3>
+  <h3>Warranty: {{ product.warrantyInformation }}</h3>
+  <h3>Shipping info: {{ product.shippingInformation }}</h3>
+  <h3>Available: {{ product.availabilityStatus }}</h3>
+  <h3>Reviews:</h3>
+  <h3>[</h3>
+  <h3>{{ product.reviews[0].comment }}</h3>
+  <h3>Review Date: {{ product.reviews[0].date }}</h3>
+  <h3>Reviewer Name: {{ product.reviews[0].reviewerName }}</h3>
+  <h3>Reviewer Email: {{ product.reviews[0].reviewerEmail }}</h3>
+  <h3>]</h3>
+  <h3>Return Policy: {{ product.returnPolicy }}</h3>
+  <h3>MinimumQuantity: {{ product.minimumOrderQuantity }}</h3>
+  <h3>Meta:</h3>
+  <h3>[</h3>
+  <h3>Created At: {{ product.meta.createdAt }}</h3>
+  <h3>Updated At: {{ product.meta.updatedAt }}</h3>
+  <h3>Bar code: {{ product.meta.barcode }}</h3>
+  <h3>Qr code: {{ product.meta.qrCode }}</h3>
+  <h3>]</h3>
+  <h3>Images:</h3>
+  <img
+    [src]="product.images[0]"
+    alt=""
+    style="background-color: #c1bfbf"
+    [style.height.px]="118"
+    [style.border-radius.px]="10"
+    [style.width.px]="138"
+  />
+</div>

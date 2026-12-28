@@ -78,6 +78,11 @@ export class HeaderComponent implements OnInit {
       text: 'nav.users',
       link: '/users',
     },
+    {
+      id: 4,
+      text: 'Продукты',
+      link: '/products'
+    }
   ];
 
 }
